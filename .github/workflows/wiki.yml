@@ -1,0 +1,58 @@
+# Publish the wiki.
+#
+# Source of truth: docs/wiki/ in this repository. This workflow mirrors
+# those pages into the GitHub wiki on every push to main. The wiki is a
+# mirror — never edit pages in the wiki editor, because the next push
+# overwrites them. To change a page, edit docs/wiki/ and open a pull
+# request.
+#
+# First run: the wiki's git repository does not exist until the first page
+# is created in the Wiki tab on GitHub. If the clone step fails, create any
+# first page in the Wiki tab and re-run this workflow.
+
+name: Publish Wiki
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/wiki/**
+      - .github/workflows/wiki.yml
+  workflow_dispatch:
+
+# The repo's default workflow permissions are read-only, so the
+# GITHUB_TOKEN cannot push to the wiki without this grant. Without
+# it the clone works and the push is denied 403.
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Clone the wiki repository
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          if ! git clone "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.wiki.git" wiki-remote; then
+            echo "::error::Could not clone the wiki repository. The wiki's git repository does not exist until the first page is created: open the Wiki tab on GitHub, create any first page, then re-run this workflow."
+            exit 1
+          fi
+
+      - name: Sync wiki pages
+        run: |
+          rsync -a --delete --exclude='.git' docs/wiki/ wiki-remote/
+          cd wiki-remote
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Wiki is already up to date."
+          else
+            git commit -m "Publish wiki from docs/wiki/"
+            git push
+          fi

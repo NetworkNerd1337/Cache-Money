@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+
+      # Install PyYAML first: the runners do not preinstall it, and
+      # the YAML check below needs it. requirements.txt carries the
+      # rest (FastAPI, Uvicorn, httpx, redis, pytest).
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Compile every Python file
+        run: find . -name '*.py' -not -path './.git/*' -not -path './.venv/*' -print0 | xargs -0 python3 -m py_compile
+
+      - name: Validate every YAML file
+        run: python3 -c "import glob, sys, yaml; pats = ['**/*.yml', '**/*.yaml', '.github/**/*.yml', '.github/**/*.yaml']; files = sorted({p for pat in pats for p in glob.glob(pat, recursive=True) if '.git/' not in p}); [yaml.safe_load(open(f)) for f in files]; print('YAML OK -', len(files), 'files')"
+
+      - name: Syntax-check every shell script
+        run: find . -name '*.sh' -not -path './.git/*' -print0 | xargs -0 -n1 bash -n
+
+      - name: Run the tests
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m pytest tests/ -q -p no:cacheprovider
+
+      - name: Lab 00 drill — the setup checks pass
+        run: PYTHONDONTWRITEBYTECODE=1 python3 labs/00-setup/verify.py
+
+      # With no REDIS_URL set the API runs on the in-memory cache
+      # stand-in, so this drill needs no Redis: it proves the API
+      # starts and answers. Reads against a real Redis are covered
+      # by the FakeCache tests, which speak the same commands.
+      - name: Start the API and curl the read endpoints
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 -m uvicorn shelflife.api:app --host 127.0.0.1 --port 8000 &
+          UVICORN_PID=$!
+          for _ in $(seq 1 30); do
+            if curl -fsS --max-time 3 http://127.0.0.1:8000/health >/dev/null 2>&1; then
+              break
+            fi
+            sleep 2
+          done
+          curl -fsS --max-time 3 http://127.0.0.1:8000/health
+          curl -fsS --max-time 3 http://127.0.0.1:8000/products | python3 -c "import json,sys; d = json.load(sys.stdin); assert len(d) == 8, d"
+          curl -fsS --max-time 3 http://127.0.0.1:8000/cache-stats | python3 -c "import json,sys; d = json.load(sys.stdin); assert d['keys'] >= 2, d"
+          curl -fsS --max-time 3 http://127.0.0.1:8000/docs -o /dev/null
+          kill $UVICORN_PID

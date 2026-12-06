@@ -1,0 +1,48 @@
+# Cache Money — one Docker Compose stack for the whole series.
+#
+# Redis plus ShelfLife: the catalog API, backed by a SQLite
+# file the API creates on first start. Every port is published
+# on 127.0.0.1 only. Nothing in this stack is reachable from
+# the rest of the network.
+#
+# Redis runs with a 64 MB limit and allkeys-lru eviction —
+# the settings Lab 06 teaches. The catalog database lives
+# inside the API container and is reseeded from data/seed.json
+# whenever it is empty, so `docker compose down` starts fresh.
+
+services:
+  redis:
+    image: redis:8.8.5-alpine
+    container_name: shelflife-redis
+    hostname: redis
+    command: ["redis-server", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+    networks:
+      - shelflife
+
+  api:
+    build:
+      context: .
+      dockerfile: services/Dockerfile
+    container_name: shelflife-api
+    hostname: api
+    command: ["python", "-m", "uvicorn", "shelflife.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - shelflife
+
+networks:
+  shelflife:
+    name: shelflife
