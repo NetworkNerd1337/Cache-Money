@@ -1,4 +1,4 @@
-# Lab 03 — Invalidation
+# Lab 03: Invalidation
 
 Change a price through the API and prove the old copy
 disappears the moment the write lands.
@@ -6,7 +6,7 @@ disappears the moment the write lands.
 ## Goal
 
 Update a product and watch the next read show the new
-price immediately — no waiting out a TTL.
+price immediately, no waiting out a TTL.
 
 ## The concept, in plain language
 
@@ -19,23 +19,23 @@ request.
 
 A product write makes four copies stale:
 
-- `product:P-1001` — the product's fresh copy
-- `product:P-1001:stale` — the product's stale copy
-- `products:list` — the list's fresh copy
-- `products:list:stale` — the list's stale copy
+- `product:P-1001`: the product's fresh copy
+- `product:P-1001:stale`: the product's stale copy
+- `products:list`: the list's fresh copy
+- `products:list:stale`: the list's stale copy
 
 Miss any one of them and something still serves the old
 value: the product page shows the new price while the list
 still shows the old one, or the stale fallback in Lab 05
 serves a price that was changed an hour ago. The list is
-the one people forget — a product page is obviously one
+the one people forget; a product page is obviously one
 product, but the list is a copy of every product, and a
 change to any one of them makes the whole list stale.
 
 The rule behind it has a name: **cache invalidation is one
 of the two hard problems in computer science** (the other
 is naming things, and off-by-one errors). The difficulty is
-not the delete — it is knowing every copy a write touches.
+not the delete, it is knowing every copy a write touches.
 That is why the copies live in one helper,
 `invalidate_catalog` in `shelflife/api.py`, instead of
 scattered through the endpoints: one place to get right,
@@ -64,10 +64,10 @@ curl -s http://127.0.0.1:8000/products/P-1001 | python3 -c "import json,sys; pri
 curl -s http://127.0.0.1:8000/products | python3 -c "import json,sys; print([p['price'] for p in json.load(sys.stdin) if p['id'] == 'P-1001'])"
 ```
 
-The PUT answers 119.99 — the database has the new price.
+The PUT answers 119.99; the database has the new price.
 But both reads still answer 89.99. The copies on the
 shelf are stale, and nothing deleted them. They will sit
-there until their TTLs run out — up to five minutes for
+there until their TTLs run out, up to five minutes for
 the fresh copies, a day for the stale ones.
 
 ## Fix it
@@ -102,7 +102,7 @@ for you.
 
 - Invalidation, not TTL, is how a write shows up
   immediately.
-- One write can make many copies stale — the product and
+- One write can make many copies stale; the product and
   the list, fresh and stale.
 - Keep the copies in one helper, so there is one place to
   get right.

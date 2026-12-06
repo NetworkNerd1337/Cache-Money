@@ -1,4 +1,4 @@
-# Lab 01 — First cache
+# Lab 01: First cache
 
 Cache a product, read it back, and learn the one pattern
 the whole series rests on: cache-aside.
@@ -13,7 +13,7 @@ from the shelf costs almost nothing.
 
 Cache-aside has three steps:
 
-1. **Look on the shelf.** `GET product:P-1001` — if the
+1. **Look on the shelf.** `GET product:P-1001`: if the
    copy is there, return it. That is a **hit**, and the
    database is never touched.
 2. **On a miss, go to the cupboard.** Read the product
@@ -23,7 +23,7 @@ Cache-aside has three steps:
 
 The key is the address: `product:P-1001` for one product,
 `products:list` for the whole list. The value is the
-product as JSON. Nothing else is stored — the cache never
+product as JSON. Nothing else is stored; the cache never
 holds anything the database does not also hold, which is
 why losing the cache is never losing data.
 
@@ -72,4 +72,4 @@ reads of the same product hit the database once, the second
 read is a hit, and the product is sitting in the cache
 afterwards.
 
-Next: [Lab 02 — TTL and expiry](Lab-02-TTL-Expiry)
+Next: [Lab 02: TTL and expiry](Lab-02-TTL-Expiry)

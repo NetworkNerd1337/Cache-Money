@@ -3,7 +3,7 @@
 ## Do I need Docker?
 
 Yes, for the live stack: Redis runs in a container. The
-verify scripts and the tests do not need it — they run
+verify scripts and the tests do not need it; they run
 against the in-memory cache stand-in.
 
 ## Do I need to know Redis already?
@@ -14,8 +14,8 @@ Python helps.
 
 ## How long does a lab take?
 
-About 30–45 minutes each. The capstone takes a bit longer
-— it is five bugs at once.
+About 30 to 45 minutes each. The capstone takes a bit longer
+it is five bugs at once.
 
 ## What if I break something I cannot fix?
 
@@ -33,7 +33,7 @@ together.
 The cache is an accelerator, not a requirement. With no
 `REDIS_URL` set the API runs on the in-memory stand-in,
 so the endpoints work and the verify scripts and tests
-run. The database is the source of truth — the cache only
+run. The database is the source of truth; the cache only
 ever makes reads faster.
 
 ## Why keep a stale copy at all?
@@ -47,8 +47,8 @@ is the whole argument.
 ## Is the cache ever the source of truth?
 
 No. Not in this series, not in a real system built this
-way. The cache holds copies. Copies can be wrong — stale,
-missing, evicted — and every lab is about one way a copy
+way. The cache holds copies. Copies can be wrong, stale,
+missing, evicted, and every lab is about one way a copy
 goes wrong. If a value exists only in the cache, it is
 already lost.
 

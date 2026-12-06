@@ -1,7 +1,7 @@
-# Lab 05 — Stale reads and consistency
+# Lab 05: Stale reads and consistency
 
 Let the database go down and prove the storefront still
-answers — from the stale copy.
+answers, from the stale copy.
 
 ## Goal
 
@@ -21,7 +21,7 @@ database is down.
 When the database is down, a read has three possible
 answers, in order:
 
-1. **Fresh copy? Serve it.** Nothing is wrong — the
+1. **Fresh copy? Serve it.** Nothing is wrong; the
    database being down does not matter for a product
    that is cached and current.
 2. **No fresh copy, but a stale copy? Serve it, and say
@@ -37,13 +37,13 @@ answers, in order:
 That middle answer is the one people forget to build.
 The instinct is to treat the database as the only source
 of answers, so a database outage becomes a storefront
-outage. But the cache already holds the answers — the
+outage. But the cache already holds the answers; the
 whole point of keeping the stale copy is that it is there
 when the fresh path breaks.
 
 The same shape solves a second problem: **read-your-
 writes.** After you change a price, your next read must
-show the new price — your own write must be visible to
+show the new price; your own write must be visible to
 you. That works because the write invalidated the copies
 (Lab 03), so the next read goes to the database. Invalidation
 and stale serving are the two halves of consistency: the
@@ -75,7 +75,7 @@ curl -s -D - http://127.0.0.1:8000/products/P-1001 -o /dev/null | head -1
 curl -s -X POST http://127.0.0.1:8000/admin/db-up
 ```
 
-(The `DEL` expires the fresh copy the way a TTL would —
+(The `DEL` expires the fresh copy the way a TTL would,
 the stale copy is still there, a day long. The admin
 endpoints are lab switches, not part of the real API.)
 
@@ -121,7 +121,7 @@ you.
 - Keep a stale copy: it is the insurance policy for a
   database outage.
 - Serve stale before failing, and say so in the header.
-- Fail honestly when nothing is cached — a 503 beats a
+- Fail honestly when nothing is cached; a 503 beats a
   made-up answer.
 - Read-your-writes works because writes invalidate (Lab
   03); stale serving works because reads fall back.

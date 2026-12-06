@@ -2,15 +2,15 @@
 """Talking to Redis, and a small in-memory stand-in for it.
 
 The real path is `redis-py`: `connect()` opens a client and
-the API uses the handful of commands the labs teach — get,
+the API uses the handful of commands the labs teach, get,
 set, setex, delete, exists, ttl, expire, keys, info, dbsize.
 
 The stand-in is `FakeCache`. It implements that same slice
-of the Redis API — same argument shapes, same return values
+of the Redis API, same argument shapes, same return values
 (`set` with `nx=True` returns True or None, `ttl` returns -2
 for a missing key and -1 for a key with no expiry, a write
 past a `noeviction` limit raises the same `ResponseError`
-real Redis raises) — so the labs' verify scripts and the test
+real Redis raises), so the labs' verify scripts and the test
 suite can run without a Redis server. A lab that needs the
 live stack says so in its README; everything else runs
 against the fake.
@@ -27,8 +27,8 @@ others:
   `allkeys-lru` evicts the least-recently-used key, whatever
   it is; `volatile-lru` evicts only keys that have a TTL;
   `noeviction` refuses the write with an OOM error instead.
-- locks: `set` with `nx=True` is atomic — the check and the
-  set happen under one lock — so two threads racing for the
+- locks: `set` with `nx=True` is atomic, the check and the
+  set happen under one lock, so two threads racing for the
   same lock cannot both win. That is what Lab 04 proves.
 - memory: every entry costs its key plus its value plus a
   fixed 64-byte overhead, the way Redis charges per entry.
@@ -58,7 +58,7 @@ def product_key(product_id: str) -> str:
 
 
 def stale_key(product_id: str) -> str:
-    """The stale copy of one product — the Lab 05 insurance policy."""
+    """The stale copy of one product, the Lab 05 insurance policy."""
     return f"product:{product_id}:stale"
 
 
@@ -83,7 +83,7 @@ def connect(url: str | None = None):
     The URL comes from `REDIS_URL` when set, so the Compose
     stack can point the API at the `redis` container. The
     short timeouts mean a missing Redis fails fast instead of
-    hanging the API — the read path then falls back to the
+    hanging the API, the read path then falls back to the
     database, which is the honest behaviour.
     """
     return redis.Redis.from_url(

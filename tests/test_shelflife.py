@@ -3,7 +3,7 @@
 These tests run against the code as shipped (correct state).
 They prove the fixed behaviour every lab's verify script
 checks, and they catch regressions in the catalog itself.
-All of them run on the FakeCache — no Docker, no live Redis.
+All of them run on the FakeCache, no Docker, no live Redis.
 """
 
 import json

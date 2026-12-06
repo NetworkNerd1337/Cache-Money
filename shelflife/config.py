@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """ShelfLife settings, in one place.
 
-The labs change these values — Lab 02 breaks the TTL, Lab 06
-breaks the eviction policy — so they live here instead of
+The labs change these values, Lab 02 breaks the TTL, Lab 06
+breaks the eviction policy, so they live here instead of
 scattered through the code. The Compose file's Redis command
 must agree with REDIS_MAXMEMORY and REDIS_MAXMEMORY_POLICY;
 Lab 06's verify checks exactly that.

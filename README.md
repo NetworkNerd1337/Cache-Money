@@ -7,15 +7,12 @@
 Caching, learned by breaking it. One small catalog, eight
 labs, one real thing broken and fixed in each.
 
-Part of the Breaking Prod lab venture. Each series stands
-alone — pick any one, in any order.
-
 The reference app is **ShelfLife**: a small online-store
 product catalog. A FastAPI API reads products through a
 Redis cache, backed by a SQLite database. Docker Compose,
 pure Python, runs on any laptop. Each lab breaks one thing
-about how caching works — the lookup, the TTL, the
-invalidation, the stampede, the stale copy, the eviction —
+about how caching works (the lookup, the TTL, the
+invalidation, the stampede, the stale copy, the eviction)
 and you fix it, then prove it with a script.
 
 ## Quick start
@@ -61,7 +58,7 @@ python3 -m venv .venv
 
 | Lab | Title | What breaks |
 | --- | --- | --- |
-| 00-setup | Setup | — (get the stack running) |
+| 00-setup | Setup | Nothing (get the stack running) |
 | 01-first-cache | First cache | The read path never consults the cache, so every request hits the database |
 | 02-ttl-expiry | TTL and expiry | The fresh copy is written with no TTL, so a price change never shows up |
 | 03-invalidation | Invalidation | Writes stop invalidating, so the old copies keep serving |
@@ -85,25 +82,34 @@ flowchart LR
     class A,B,C,D charcoal
 ```
 
-1. **Break it** — run the lab's `break_it.py`. It changes one
+1. **Break it**: run the lab's `break_it.py`. It changes one
    small piece of the catalog, the way a real mistake would.
-2. **See it fail** — ask for a product, watch the `X-Cache`
+2. **See it fail**: ask for a product, watch the `X-Cache`
    header and `/cache-stats`, and see the wrong behaviour
    with your own eyes. Every lab README shows the exact
    commands.
-3. **Fix it** — edit the code, following the fix-it steps.
-4. **Prove it** — run the lab's `verify.py`. All checks green
+3. **Fix it**: edit the code, following the fix-it steps.
+4. **Prove it**: run the lab's `verify.py`. All checks green
    means the lab is done. The verify scripts run against a
    small in-memory stand-in for Redis
    (`shelflife/cache.py`), so they work without Docker.
 
-Stuck? A lab's `fix_it.py` applies the fix for you — try it by
+Stuck? A lab's `fix_it.py` applies the fix for you, try it by
 hand first. To undo every lab's break at once:
 `python labs/reset-all.py`.
 
 ## The series
 
-This is one of a series of hands-on labs — see the full list in [Breaking Prod](https://github.com/NetworkNerd1337/Breaking-Prod).
+This is one of six labs in the Application Platform Series. Same formula every time: one thing, built up lab by lab, on your laptop, for $0. Pick any of them, start at Lab 00, and go in order inside that repo. You don't need to have done the others first.
+
+- [404 Not Found](https://github.com/NetworkNerd1337/404-Not-Found): APIs and backends with FastAPI (versioning, pagination, rate limits)
+- [Lost in Transit](https://github.com/NetworkNerd1337/Lost-in-Transit): message queues with RabbitMQ (dead letters, retries, durability)
+- **Cache Money** (this repo): caching with Redis (TTLs, stampedes, stale reads)
+- [Trust No One](https://github.com/NetworkNerd1337/Trust-No-One): identity, auth and secrets with Keycloak and Vault
+- [Hack Yourself](https://github.com/NetworkNerd1337/Hack-Yourself): web app security, attacking and then patching a vulnerable shop
+- [Run It Again](https://github.com/NetworkNerd1337/Run-It-Again): configuration management with Ansible (idempotency, drift, roles)
+
+More series live on the [Learning Labs](https://ryanthomashuff.com/learning-labs/) page.
 
 ## The catalog at a glance
 
@@ -126,7 +132,7 @@ copy it makes stale.
 
 **Do I need Docker?**
 Yes, for the live stack: Redis runs in a container. The
-verify scripts and the tests do not need it — they run
+verify scripts and the tests do not need it; they run
 against the in-memory cache stand-in.
 
 **Do I need to know Redis already?**
@@ -134,7 +140,7 @@ No. Lab 00 assumes nothing, and each lab explains the concept
 in plain language before it breaks anything. Some Python helps.
 
 **How long does a lab take?**
-About 30–45 minutes each. The capstone takes a bit longer — it
+About 30 to 45 minutes each. The capstone takes a bit longer; it
 is five bugs at once.
 
 **What if I break something I cannot fix?**

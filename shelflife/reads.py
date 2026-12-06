@@ -11,7 +11,7 @@ The shape, for one key:
    reads the database and refills the cache. Readers that
    lose it wait briefly for the cache to fill, then read the
    database themselves. Without the lock every reader hits
-   the database at once — the stampede Lab 04 is about.
+   the database at once, the stampede Lab 04 is about.
 3. **Populate with a TTL.** The fresh copy expires after
    `DEFAULT_TTL_SECONDS`; the stale copy lives a day. A
    fresh copy with no TTL is stale forever, which is the
@@ -55,7 +55,7 @@ def read_through(catalog, cache, key, stale, loader):
     `loader` is a zero-argument callable that reads the value
     from the database (and returns None when it does not
     exist). Works on a real Redis client and on the FakeCache
-    — both speak the same commands.
+    both speak the same commands.
     """
     fresh = cache.get(key)
     if fresh is not None:

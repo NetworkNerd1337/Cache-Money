@@ -23,7 +23,7 @@ from pathlib import Path
 
 
 class DatabaseError(Exception):
-    """The database could not answer — down, unreachable, gone."""
+    """The database could not answer, down, unreachable, gone."""
 
 
 DEFAULT_DB_PATH = Path(__file__).resolve().parent.parent / "data" / "shelflife.db"

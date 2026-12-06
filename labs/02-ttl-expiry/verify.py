@@ -38,7 +38,7 @@ def main() -> int:
         results.append(ok)
         line = f"[{'PASS' if ok else 'FAIL'}] {name}"
         if detail and not ok:
-            line += f" — {detail}"
+            line += f", {detail}"
         print(line)
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -66,7 +66,7 @@ def main() -> int:
             f"stale TTL is {fake.ttl('product:P-1001:stale')}",
         )
 
-        # The database changes underneath the cache — the way
+        # The database changes underneath the cache, the way
         # another service updating the price would. No
         # invalidation happens here; the TTL is the only thing
         # that can surface the new price.

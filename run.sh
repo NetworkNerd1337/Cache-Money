@@ -2,7 +2,7 @@
 # Start the ShelfLife catalog API on 127.0.0.1:8000, outside Docker.
 # Run this from the repo root, after Lab 00 created the virtualenv.
 # With no REDIS_URL set the API runs on the in-memory cache
-# stand-in; the full stack — real Redis — comes from
+# stand-in; the full stack, real Redis, comes from
 # `docker compose up -d`. See Lab 00.
 set -euo pipefail
 cd "$(dirname "$0")"

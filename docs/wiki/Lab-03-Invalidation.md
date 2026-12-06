@@ -1,4 +1,4 @@
-# Lab 03 — Invalidation
+# Lab 03: Invalidation
 
 Change a price through the API and prove the old copy
 disappears the moment the write lands.
@@ -14,18 +14,18 @@ request.
 
 A product write makes four copies stale:
 
-- `product:P-1001` — the product's fresh copy
-- `product:P-1001:stale` — the product's stale copy
-- `products:list` — the list's fresh copy
-- `products:list:stale` — the list's stale copy
+- `product:P-1001`: the product's fresh copy
+- `product:P-1001:stale`: the product's stale copy
+- `products:list`: the list's fresh copy
+- `products:list:stale`: the list's stale copy
 
 Miss any one of them and something still serves the old
-value. The list is the one people forget — a product page
+value. The list is the one people forget; a product page
 is obviously one product, but the list is a copy of every
 product, and a change to any one of them makes the whole
 list stale.
 
-The difficulty is not the delete — it is knowing every
+The difficulty is not the delete; it is knowing every
 copy a write touches. That is why the copies live in one
 helper, `invalidate_catalog` in `shelflife/api.py`, instead
 of scattered through the endpoints: one place to get
@@ -42,7 +42,7 @@ write endpoints stop invalidating. The database is
 updated, the cache is not told. Restart the API, read the
 keyboard and the list, then change the price: the PUT
 answers 119.99, but both reads still answer 89.99. The
-copies sit there until their TTLs run out — up to five
+copies sit there until their TTLs run out, up to five
 minutes for the fresh copies, a day for the stale ones.
 
 ## Fix it
@@ -69,4 +69,4 @@ price updated through the API shows up on the next product
 read and the next list read, and a newly created product
 appears in the list.
 
-Next: [Lab 04 — Cache stampede](Lab-04-Cache-Stampede)
+Next: [Lab 04: Cache stampede](Lab-04-Cache-Stampede)

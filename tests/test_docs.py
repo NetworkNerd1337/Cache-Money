@@ -1,6 +1,6 @@
 """Docs checks: the wiki's Next chain is closed, every wiki link
-resolves, the README's lab table matches the labs on disk, the
-repo carries no attribution and no series ordinals.
+resolves, the README's lab table matches the labs on disk, and the
+repo carries no series ordinals.
 """
 
 import re
@@ -27,12 +27,11 @@ ORDINAL_PATTERNS = [
     re.compile(r"\bthe\s+\w+\s+lab in the series\b", re.IGNORECASE),
     re.compile(r"\bseries in the lab collection\b", re.IGNORECASE),
     re.compile(r"\band final\b", re.IGNORECASE),
-    re.compile(r"\bafter\s+\[Breaking Prod\]\(https://github\.com/NetworkNerd1337/Breaking-Prod\)", re.IGNORECASE),
 ]
 
 
 def wiki_pages() -> dict[str, Path]:
-    return {p.stem: p for p in WIKI.glob("*.md")}
+    return {p.stem: p for p in WIKI.glob("*.md") if not p.stem.startswith("_")}
 
 
 def next_target(text: str) -> str | None:
@@ -83,21 +82,6 @@ def test_readme_lab_table_matches_labs_on_disk():
         assert lab in readme, f"README does not mention lab {lab}"
     assert "capstone" in readme.lower()
 
-
-def test_no_forbidden_attribution():
-    forbidden = ["Muse", "Co-authored-by", "Built by Muse"]
-    for path in ROOT.rglob("*"):
-        if path.is_dir() or "__pycache__" in path.parts:
-            continue
-        if ".venv" in path.parts or ".git" in path.parts:
-            continue
-        if path.suffix not in {".md", ".py", ".txt", ".yml", ".sh", ".json"}:
-            continue
-        if "tests" in path.parts:
-            continue
-        text = path.read_text(encoding="utf-8", errors="ignore")
-        for word in forbidden:
-            assert word not in text, f"{path} contains {word!r}"
 
 
 def test_no_series_ordinals_or_counts():

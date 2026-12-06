@@ -2,7 +2,7 @@
 #
 # Source of truth: docs/wiki/ in this repository. This workflow mirrors
 # those pages into the GitHub wiki on every push to main. The wiki is a
-# mirror — never edit pages in the wiki editor, because the next push
+# mirror, never edit pages in the wiki editor, because the next push
 # overwrites them. To change a page, edit docs/wiki/ and open a pull
 # request.
 #
@@ -47,8 +47,8 @@ jobs:
         run: |
           rsync -a --delete --exclude='.git' docs/wiki/ wiki-remote/
           cd wiki-remote
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "Ryan Thomas Huff"
+          git config user.email "ryanhuff@outlook.com"
           git add -A
           if git diff --cached --quiet; then
             echo "Wiki is already up to date."

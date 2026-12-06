@@ -1,4 +1,4 @@
-# ShelfLife services. One image, one command — the API.
+# ShelfLife services. One image, one command, the API.
 # The database is a SQLite file the API creates on first
 # start, seeded from data/seed.json.
 FROM python:3.13-slim

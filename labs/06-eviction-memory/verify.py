@@ -40,7 +40,7 @@ def main() -> int:
         results.append(ok)
         line = f"[{'PASS' if ok else 'FAIL'}] {name}"
         if detail and not ok:
-            line += f" — {detail}"
+            line += f", {detail}"
         print(line)
 
     check(
@@ -68,7 +68,7 @@ def main() -> int:
         f"command: {command}",
     )
 
-    # A small cache — 1200 bytes holds about six products —
+    # A small cache, 1200 bytes holds about six products,
     # so the fill has to evict.
     with tempfile.TemporaryDirectory() as tmp:
         catalog = Catalog(Path(tmp) / "shelflife.db")

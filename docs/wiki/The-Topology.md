@@ -29,7 +29,7 @@ a SQLite file inside the API container, reseeded from
 
 ## The read path, step by step
 
-1. `GET product:P-1001`. A hit returns the cached value —
+1. `GET product:P-1001`. A hit returns the cached value,
    the database is never touched.
 2. On a miss, the reader takes the rebuild lock
    (`SET lock:product:P-1001 1 NX EX 5`). The reader that

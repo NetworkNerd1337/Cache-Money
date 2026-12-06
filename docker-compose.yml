@@ -1,11 +1,11 @@
-# Cache Money — one Docker Compose stack for the whole series.
+# Cache Money, one Docker Compose stack for the whole series.
 #
 # Redis plus ShelfLife: the catalog API, backed by a SQLite
 # file the API creates on first start. Every port is published
 # on 127.0.0.1 only. Nothing in this stack is reachable from
 # the rest of the network.
 #
-# Redis runs with a 64 MB limit and allkeys-lru eviction —
+# Redis runs with a 64 MB limit and allkeys-lru eviction,
 # the settings Lab 06 teaches. The catalog database lives
 # inside the API container and is reseeded from data/seed.json
 # whenever it is empty, so `docker compose down` starts fresh.

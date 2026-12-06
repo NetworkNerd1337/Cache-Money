@@ -1,4 +1,4 @@
-# Lab 02 — TTL and expiry
+# Lab 02: TTL and expiry
 
 Give cached copies a lifetime, and learn what happens when
 a copy outlives the truth.
@@ -7,18 +7,18 @@ a copy outlives the truth.
 
 A cached copy is a photograph: it shows the product as it
 was when the photograph was taken, not as it is now. A TTL
-— time to live — is how long the photograph is allowed to
+time to live, is how long the photograph is allowed to
 hang on the wall. When the TTL runs out the copy is thrown
 away, and the next request takes a fresh photograph.
 
 ShelfLife sets a 300-second TTL on every fresh copy
 (`DEFAULT_TTL_SECONDS` in `shelflife/config.py`). The stale
-copy gets a day (`STALE_TTL_SECONDS`) — it is the insurance
+copy gets a day (`STALE_TTL_SECONDS`); it is the insurance
 policy Lab 05 is about, and it is not the copy the API
 serves day to day.
 
 A TTL is a promise about staleness: with a 300-second TTL,
-a price change takes at most 300 seconds to show up —
+a price change takes at most 300 seconds to show up,
 unless something invalidates the copy sooner, which is
 Lab 03. No TTL means stale forever. A copy written without
 an expiry never goes away on its own. That is the most
@@ -26,8 +26,8 @@ common caching bug there is: someone wrote the value and
 forgot the TTL.
 
 The TTL is set in `shelflife/reads.py`, in `_populate`,
-where the fresh copy is written with `setex` — set with
-expiry — instead of a plain `set`.
+where the fresh copy is written with `setex`, set with
+expiry, instead of a plain `set`.
 
 ## Break it
 
@@ -45,8 +45,8 @@ docker compose exec redis redis-cli TTL product:P-1001
 ```
 
 `TTL` answers -1: the key has no expiry. Change the price
-directly in the database — bypassing the API, so no
-invalidation happens — and ask again: the API still
+directly in the database (bypassing the API, so no
+invalidation happens) and ask again: the API still
 answers 89.99. Wait as long as you like: the photograph
 does not fade.
 
@@ -71,4 +71,4 @@ The checks run against the in-memory cache stand-in: the
 fresh copy carries a TTL, and a price changed in the
 database shows up after the TTL passes.
 
-Next: [Lab 03 — Invalidation](Lab-03-Invalidation)
+Next: [Lab 03: Invalidation](Lab-03-Invalidation)

@@ -1,4 +1,4 @@
-# Lab 00 — Setup
+# Lab 00: Setup
 
 Get the stack running and prove a request hits the cache.
 
@@ -17,7 +17,7 @@ Two services, both on `127.0.0.1` only:
 | `api` | built from `services/Dockerfile` | 8000 | The catalog API |
 
 Redis runs with a 64 MB limit and `allkeys-lru` eviction
-— the settings Lab 06 teaches. The catalog database is a
+the settings Lab 06 teaches. The catalog database is a
 SQLite file the API creates on first start, seeded from
 `data/seed.json` whenever it is empty, so
 `docker compose down` starts fresh.
@@ -58,13 +58,13 @@ curl -s http://127.0.0.1:8000/products/P-1001 -D - -o /dev/null | grep -i x-cach
 curl -s http://127.0.0.1:8000/cache-stats
 ```
 
-The first request answers `X-Cache: MISS` — the product
+The first request answers `X-Cache: MISS`; the product
 was not cached, so the API read the database and filled
-the cache. The second answers `X-Cache: HIT` — the database
+the cache. The second answers `X-Cache: HIT`; the database
 was never touched. `/cache-stats` shows the hits and misses
 counting up.
 
-## No Docker? No problem — mostly
+## No Docker? No problem: mostly
 
 The API also runs on its own, outside Docker:
 
@@ -76,7 +76,7 @@ With no `REDIS_URL` set it runs on the in-memory cache
 stand-in, so the endpoints work and the verify scripts and
 tests run. The live Redis, the `redis-cli` commands, and
 the management-style inspection in the later labs need the
-real stack — that is Lab 00's one Docker-only part.
+real stack, that is Lab 00's one Docker-only part.
 
 ## Check your work
 
@@ -86,4 +86,4 @@ python labs/00-setup/verify.py
 
 The checks prove the stack files are right, the cache
 answers, and the API lists the 8 seed products. This lab
-has no break-it script — there is nothing to break yet.
+has no break-it script; there is nothing to break yet.

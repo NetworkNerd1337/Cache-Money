@@ -37,7 +37,7 @@ def main() -> int:
         results.append(ok)
         line = f"[{'PASS' if ok else 'FAIL'}] {name}"
         if detail and not ok:
-            line += f" — {detail}"
+            line += f", {detail}"
         print(line)
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -45,7 +45,7 @@ def main() -> int:
         catalog.init_db()
         fake = cache_module.FakeCache()
 
-        # Warm the cache, then expire the hot key — the moment
+        # Warm the cache, then expire the hot key, the moment
         # a stampede starts from.
         reads.get_product_cached(catalog, fake, "P-1001")
         fake.delete(cache_module.product_key("P-1001"))

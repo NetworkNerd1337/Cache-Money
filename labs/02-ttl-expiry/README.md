@@ -1,4 +1,4 @@
-# Lab 02 — TTL and expiry
+# Lab 02: TTL and expiry
 
 Give cached copies a lifetime, and learn what happens when
 a copy outlives the truth.
@@ -12,13 +12,13 @@ new price once the old cached copy expires.
 
 A cached copy is a photograph: it shows the product as it
 was when the photograph was taken, not as it is now. A TTL
-— time to live — is how long the photograph is allowed to
+time to live, is how long the photograph is allowed to
 hang on the wall. When the TTL runs out the copy is thrown
 away, and the next request takes a fresh photograph.
 
 ShelfLife sets a 300-second TTL on every fresh copy
 (`DEFAULT_TTL_SECONDS` in `shelflife/config.py`). The stale
-copy gets a day (`STALE_TTL_SECONDS`) — it is the insurance
+copy gets a day (`STALE_TTL_SECONDS`); it is the insurance
 policy Lab 05 is about, and it is not the copy the API
 serves day to day.
 
@@ -26,7 +26,7 @@ Two facts that matter everywhere in this series:
 
 - **A TTL is a promise about staleness.** With a 300-second
   TTL, a price change takes at most 300 seconds to show up
-  — unless something invalidates the copy sooner, which is
+  unless something invalidates the copy sooner, which is
   Lab 03. The TTL is the worst case, not the usual case.
 - **No TTL means stale forever.** A copy written without
   an expiry never goes away on its own. The database can
@@ -36,8 +36,8 @@ Two facts that matter everywhere in this series:
   there is: someone wrote the value and forgot the TTL.
 
 The TTL is set in `shelflife/reads.py`, in `_populate`,
-where the fresh copy is written with `setex` — set with
-expiry — instead of a plain `set`.
+where the fresh copy is written with `setex`, set with
+expiry, instead of a plain `set`.
 
 ## Break it
 
@@ -59,7 +59,7 @@ docker compose exec redis redis-cli TTL product:P-1001
 ```
 
 `TTL` answers -1: the key has no expiry. Now change the
-price directly in the database — bypassing the API, the
+price directly in the database, bypassing the API, the
 way another service updating the price would, so no
 invalidation happens:
 
@@ -68,7 +68,7 @@ docker compose exec api python -c "from shelflife.store import Catalog; c = Cata
 curl -s http://127.0.0.1:8000/products/P-1001 | python3 -c "import json,sys; print(json.load(sys.stdin)['price'])"
 ```
 
-The API still answers 89.99 — the update went to the
+The API still answers 89.99; the update went to the
 database, but the copy on the shelf never expires, so the
 new price can never show up. Wait as long as you like: the
 photograph does not fade.
@@ -83,8 +83,8 @@ cache.setex(key, config.DEFAULT_TTL_SECONDS, payload)
 ```
 
 The rule: **every fresh copy gets a TTL.** Restart the
-API, change the price, and wait out the TTL — or watch
-`TTL product:P-1001` count down in `redis-cli` — and the
+API, change the price, and wait out the TTL (or watch
+`TTL product:P-1001` count down in `redis-cli`) and the
 new price appears when the old copy expires.
 
 ## Check your work

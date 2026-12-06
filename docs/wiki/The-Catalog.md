@@ -31,16 +31,16 @@ on purpose.
 | --- | --- | --- | --- |
 | GET | `/health` | Liveness check | No |
 | GET | `/` | API name and docs link | No |
-| GET | `/products` | The whole list | Yes — `products:list` |
-| GET | `/products/{id}` | One product | Yes — `product:{id}` |
+| GET | `/products` | The whole list | Yes, `products:list` |
+| GET | `/products/{id}` | One product | Yes, `product:{id}` |
 | POST | `/products` | Create a product | Invalidates the list |
 | PUT | `/products/{id}` | Update a product | Invalidates the product and the list |
 | GET | `/cache-stats` | Hits, misses, keys, memory | No |
 | POST | `/admin/db-down` | Lab switch: database down | No |
 | POST | `/admin/db-up` | Lab switch: database up | No |
 
-Every read answers with an `X-Cache` header — HIT, MISS,
-or STALE — so a learner can see which path a request
+Every read answers with an `X-Cache` header (HIT, MISS,
+or STALE) so a learner can see which path a request
 took. Errors use one envelope, everywhere:
 
 ```json

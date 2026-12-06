@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Break the catalog the way the capstone describes: flash
-sale morning, five things wrong at once — one from each of
+sale morning, five things wrong at once, one from each of
 Labs 02, 03, 04, 05, and 06.
 
 Run from the repo root:

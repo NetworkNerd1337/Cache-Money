@@ -13,6 +13,13 @@ pages, and on manual dispatch. It needs the wiki's git
 repository to exist, which happens when the first page is
 created in the Wiki tab on GitHub.
 
+## The sidebar and footer
+
+`_Sidebar.md` is the navigation shown on every page, and
+`_Footer.md` is the line at the bottom of every page. Neither one
+has a Next link, and neither is part of the Next chain. When you
+add a page, add it to the sidebar too.
+
 ## The Next chain
 
 Every page ends with a `Next:` link, and the links form
@@ -27,7 +34,7 @@ When adding a page, splice it into the chain: point the
 previous page at it, and point it at the page the previous
 page used to point at. The docs checks in
 `tests/test_docs.py` verify the chain is closed and every
-link resolves — run the tests before pushing.
+link resolves, run the tests before pushing.
 
 ## Style
 

@@ -4,14 +4,14 @@ cache.
 
 `GET /products` and `GET /products/{id}` read through the
 cache (`shelflife/reads.py`) and answer with an `X-Cache`
-header — HIT, MISS, or STALE — so a learner can see which
+header, HIT, MISS, or STALE, so a learner can see which
 path a request took. Writes (`POST`, `PUT`) go to the
 database and invalidate the cached copies they make stale.
 
 The cache is an accelerator, not a requirement. When no
 Redis is configured the API runs on the in-memory stand-in;
 when Redis is configured but unreachable it warns and runs
-on the stand-in too. Either way the API still answers — the
+on the stand-in too. Either way the API still answers, the
 database is the source of truth, and the cache only ever
 makes reads faster.
 

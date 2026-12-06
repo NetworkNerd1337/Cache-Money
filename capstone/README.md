@@ -1,4 +1,4 @@
-# Capstone — Flash sale
+# Capstone: Flash sale
 
 Everything at once: the keyboard is on sale, the traffic
 spikes, and five things are wrong with the cache.
@@ -13,7 +13,7 @@ through the sale.
 The keyboard is the sale's headline product: 89.99 down
 to 59.99, emailed to every customer, on the front page.
 Traffic is ten times normal. And the cache is misbehaving
-in five ways at once — one from each of Labs 02, 03, 04,
+in five ways at once: one from each of Labs 02, 03, 04,
 05, and 06:
 
 1. **The sale price never shows.** The price was changed
@@ -28,7 +28,7 @@ in five ways at once — one from each of Labs 02, 03, 04,
    copy the API fails.
 5. **The cache is full and refuses writes.** The sale
    traffic filled the cache, and the policy says no
-   eviction — so new writes fail.
+   eviction, so new writes fail.
 
 Your job: find each one, fix it, and prove the storefront
 holds.
@@ -43,13 +43,13 @@ The script plants all five bugs at once. Then work
 through them the way you worked through the labs: read
 the symptom, find the code, fix it, prove it.
 
-A suggested order — but the sale does not care what
+A suggested order, but the sale does not care what
 order you fix things in:
 
 - **Start with the price.** `GET /products/P-1001`
   shows 89.99 when the database says 59.99. Is the copy
   expired? Is it invalidated? Both bugs hide behind the
-  same symptom — check the TTL first, then the write path.
+  same symptom, check the TTL first, then the write path.
 - **Then the stampede.** Expire the keyboard's key and
   fire ten requests at once. How many database queries
   does that cause? One is right; ten is the stampede.
@@ -70,7 +70,7 @@ Each bug is one of the lab fixes:
 - Lab 05: the stale fallback serves again.
 - Lab 06: the eviction policy is `allkeys-lru` again.
 
-Or run `python capstone/fix_it.py` — but try it by hand
+Or run `python capstone/fix_it.py`, but try it by hand
 first. The point of the capstone is the diagnosing, not
 the typing.
 
@@ -92,7 +92,7 @@ capstone fails most of them.
 - Five small bugs, one outage: the capstone is what
   happens when caching mistakes compound.
 - Diagnose by symptom: a stale price, a stampede, a 503,
-  a failed write — each one points at a different piece
+  a failed write, each one points at a different piece
   of the read path.
 - The read path is one function, and every lab was a
   piece of it. You know it now.

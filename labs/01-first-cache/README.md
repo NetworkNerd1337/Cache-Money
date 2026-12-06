@@ -1,4 +1,4 @@
-# Lab 01 — First cache
+# Lab 01: First cache
 
 Cache a product, read it back, and learn the one pattern
 the whole series rests on: cache-aside.
@@ -18,7 +18,7 @@ from the shelf costs almost nothing.
 
 Cache-aside is the pattern, and it has three steps:
 
-1. **Look on the shelf.** `GET product:P-1001` — if the
+1. **Look on the shelf.** `GET product:P-1001`: if the
    copy is there, return it. That is a **hit**, and the
    database is never touched.
 2. **On a miss, go to the cupboard.** Read the product
@@ -28,7 +28,7 @@ Cache-aside is the pattern, and it has three steps:
 
 The key is the address: `product:P-1001` for one product,
 `products:list` for the whole list. The value is the
-product as JSON. Nothing else is stored — the cache never
+product as JSON. Nothing else is stored; the cache never
 holds anything the database does not also hold, which is
 why losing the cache is never losing data.
 
@@ -39,7 +39,7 @@ Two facts that matter everywhere in this series:
   STALE. `/cache-stats` counts hits and misses across the
   whole API.
 - **The cache is not the source of truth.** It is a copy.
-  Copies can be wrong — stale, missing, evicted — and the
+  Copies can be wrong, stale, missing, evicted, and the
   rest of this series is about each way a copy goes wrong.
 
 The read path lives in `shelflife/reads.py`, in
@@ -70,7 +70,7 @@ curl -s http://127.0.0.1:8000/cache-stats
 
 Both requests answer `X-Cache: MISS`, and the miss count
 climbs while the hit count stays at zero. The cache is
-being filled — the rebuild still writes to it — but it is
+being filled (the rebuild still writes to it) but it is
 never read. A cache nobody reads is a shelf nobody opens.
 
 ## Fix it

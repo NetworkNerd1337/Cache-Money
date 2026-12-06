@@ -7,7 +7,7 @@ nothing here is promised on a date.
 
 - The reference catalog: ShelfLife on Redis, in-memory
   cache stand-in for the verify scripts and tests.
-- Labs 00–06 and the capstone, each with break-it, fix-it,
+- Labs 00 to 06 and the capstone, each with break-it, fix-it,
   and verify scripts.
 - CI drills that prove every break fails and every fix
   passes.
@@ -17,7 +17,7 @@ nothing here is promised on a date.
 
 - **A cache warming lab.** Preloading the hot keys on
   deploy, so the customers after a restart do not all miss
-  at once — the stampede Lab 04 teaches, prevented instead
+  at once, the stampede Lab 04 teaches, prevented instead
   of survived.
 - **A write-through lab.** Updating the cache in the same
   request as the database, versus invalidating: when the
