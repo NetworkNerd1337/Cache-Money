@@ -6,7 +6,7 @@ hit the database at once.
 ## Goal
 
 Expire the keyboard's cache entry while ten requests are
-in flight, and prove the database is hit once; not ten
+in flight, and prove the database is hit once, not ten
 times.
 
 ## The concept, in plain language
@@ -37,7 +37,7 @@ Two facts that matter everywhere in this series:
 
 - **The stampede is a timing problem, not a volume
   problem.** Ten requests spread over a minute never
-  stampede, the first one refills the cache and the rest
+  stampede. The first one refills the cache and the rest
   hit. Ten requests in the same instant do. That is why
   this lab fires them all at once.
 - **The lock has a timeout for a reason.** If the rebuild

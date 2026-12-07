@@ -79,7 +79,7 @@ that is Lab 00's one Docker-only part.
 python labs/00-setup/verify.py
 ```
 
-This lab has no break-it script; there is nothing to
+This lab has no break-it script. There is nothing to
 break yet.
 
 Next: [Lab 01: First cache](Lab-01-First-Cache)

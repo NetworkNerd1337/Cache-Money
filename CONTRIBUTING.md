@@ -34,7 +34,7 @@ clearer, more correct, or more fun to break and fix.
 4. Keep the lab loop intact: after your change, every lab's
    break-it script must still make its verify script fail, and
    every fix-it script must still make it pass. The drills in
-   `tests/test_labs.py` check exactly that; if they go red, the
+   `tests/test_labs.py` check exactly that. If they go red, the
    change broke a lab.
 
 ## Style

@@ -28,7 +28,7 @@ it does not already exist) and a short expiry, so a reader
 that dies holding the lock does not block everyone forever.
 
 The stampede is a timing problem, not a volume problem.
-Ten requests spread over a minute never stampede; the
+Ten requests spread over a minute never stampede. The
 first one refills the cache and the rest hit. Ten requests
 in the same instant do. The lock must expire on its own,
 and waiters must give up and read the database rather than

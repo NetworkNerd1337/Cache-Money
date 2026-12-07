@@ -28,7 +28,7 @@ Cache-aside is the pattern, and it has three steps:
 
 The key is the address: `product:P-1001` for one product,
 `products:list` for the whole list. The value is the
-product as JSON. Nothing else is stored; the cache never
+product as JSON. Nothing else is stored. The cache never
 holds anything the database does not also hold, which is
 why losing the cache is never losing data.
 

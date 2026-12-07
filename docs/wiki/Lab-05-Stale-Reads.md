@@ -15,7 +15,7 @@ database is down.
 When the database is down, a read has three possible
 answers, in order:
 
-1. **Fresh copy? Serve it.** Nothing is wrong; the
+1. **Fresh copy? Serve it.** Nothing is wrong. The
    database being down does not matter for a product
    that is cached and current.
 2. **No fresh copy, but a stale copy? Serve it, and say
@@ -31,13 +31,13 @@ answers, in order:
 That middle answer is the one people forget to build.
 The instinct is to treat the database as the only source
 of answers, so a database outage becomes a storefront
-outage. But the cache already holds the answers; the
+outage. But the cache already holds the answers. The
 whole point of keeping the stale copy is that it is there
 when the fresh path breaks.
 
 The same shape solves a second problem: **read-your-
 writes.** After you change a price, your next read must
-show the new price; your own write must be visible to
+show the new price. Your own write must be visible to
 you. That works because the write invalidated the copies
 (Lab 03), so the next read goes to the database.
 

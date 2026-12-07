@@ -13,7 +13,7 @@ away, and the next request takes a fresh photograph.
 
 ShelfLife sets a 300-second TTL on every fresh copy
 (`DEFAULT_TTL_SECONDS` in `shelflife/config.py`). The stale
-copy gets a day (`STALE_TTL_SECONDS`); it is the insurance
+copy gets a day (`STALE_TTL_SECONDS`). It is the insurance
 policy Lab 05 is about, and it is not the copy the API
 serves day to day.
 

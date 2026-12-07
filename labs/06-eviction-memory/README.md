@@ -76,16 +76,16 @@ docker compose exec redis redis-cli INFO stats | grep evicted_keys
 ```
 
 (The `CONFIG SET` commands shrink the live limit for the
-demo, the Compose file still says 64 MB, so a restart
+demo. The Compose file still says 64 MB, so a restart
 restores it. Two kilobytes holds about six products, so
 eight products plus the list do not fit.)
 
 With `noeviction`, the cache fills up and then refuses to
 take more: the later reads fail with an out-of-memory
 error, and the product request that needed a fresh copy
-fails with it. `evicted_keys` stays at zero; nothing was
+fails with it. `evicted_keys` stays at zero. Nothing was
 evicted, because the policy forbids it. The cache did not
-protect the storefront, it became the thing that broke
+protect the storefront. It became the thing that broke
 it.
 
 ## Fix it

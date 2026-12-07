@@ -132,7 +132,7 @@ copy it makes stale.
 
 **Do I need Docker?**
 Yes, for the live stack: Redis runs in a container. The
-verify scripts and the tests do not need it; they run
+verify scripts and the tests do not need it. They run
 against the in-memory cache stand-in.
 
 **Do I need to know Redis already?**

@@ -20,12 +20,12 @@ A product write makes four copies stale:
 - `products:list:stale`: the list's stale copy
 
 Miss any one of them and something still serves the old
-value. The list is the one people forget; a product page
+value. The list is the one people forget. A product page
 is obviously one product, but the list is a copy of every
 product, and a change to any one of them makes the whole
 list stale.
 
-The difficulty is not the delete; it is knowing every
+The difficulty is not the delete. It is knowing every
 copy a write touches. That is why the copies live in one
 helper, `invalidate_catalog` in `shelflife/api.py`, instead
 of scattered through the endpoints: one place to get

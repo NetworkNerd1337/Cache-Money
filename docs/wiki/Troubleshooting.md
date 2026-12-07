@@ -51,7 +51,7 @@ is up.
 
 Run the lab's `fix_it.py` again, then the verify. If it
 still fails, reset everything with
-`python labs/reset-all.py` and start the lab over; a
+`python labs/reset-all.py` and start the lab over. A
 break from an earlier lab may still be applied. The drills
 in `tests/test_labs.py` prove each break fails and each
 fix passes, so a failing verify on a clean tree means the
