@@ -62,6 +62,14 @@ detail.
 Stuck? A lab's `fix_it.py` applies the fix for you. To undo
 every lab's break at once: `python labs/reset-all.py`.
 
+## Answers
+
+**Spoiler warning.** Every lab folder has a `fix_it.py` that applies the finished fix for that lab, and `capstone/fix_it.py` fixes every fault in the capstone. They live on the `main` branch, not a separate one, and the repo's CI runs them.
+
+Opening one gives away that lab's answer, and running one skips the exercise. `break_it.py` only sets up the fault, so it is safe to run. Each lab's README walks through its own steps, so reading ahead in a lab can give those away too.
+
+Try each lab on your own first. Using these when you are truly stuck is fine.
+
 ## The series
 
 This is one of six labs in the Application Platform Series. Same formula every time: one thing, built up lab by lab, on your laptop, for $0. Pick any of them, start at Lab 00, and go in order inside that repo. You don't need to have done the others first.
